@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Navigation</title>
+   <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @media (max-width: 768px) {
+  .menu-container {
+    right: 20px;
+    top: 20px;
+  }
+  .section {
+    padding: 20px;
+  }
+}
+
+    .Acne1
+    {
+      transition: background 0.3s, transform 0.6s;
+    }
+
+    .Acne1:hover{
+      background-color: #1b405a;
+  transform: scale(1.05);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body{
+        margin: 0;
+    }
+    #locations {
+        
+      margin: 2px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f5f5f5;
+      
+    }
+    #webcam {
+        font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #ffffff;
+      display: flex;
+      margin-right: 30px;
+      margin-top: 20px;
+      
+      
+      
+    }
+
+    #webcam1 {
+       
+        display: flex;
+        justify-content: flex-end;
+        padding: 15px 30px;
+        align-items: center;
+        gap: 10px;
+        
+        
+    }
+
+    #webcam1 a {
+      color: #000;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: color 0.3s;
+
+    }
+
+    #webcam1 a:hover {
+      color: #0077b6;
+    }
+
+    
+
+    #openCam {
+      display: inline-block;
+      padding: 5px 3px;
+      background-color: #0077b6;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.5s;
+    }
+
+    /* Navigation bar */
+    #locations1 {
+        
+      background-color: #0077b6;
+      padding: 1px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      justify-content: flex-end;
+    }
+
+    #locations1 a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+    #openCam:hover {
+      background-color: #005f8a;
+    }
+     #video {
+      margin-top: 30px;
+      width: 480px;
+      height: 360px;
+      border-radius: 0px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none;
+    }
+
+    nav a:hover {
+      color: #000;
+    }
+
+    .pipe {
+      color: grey;
+      margin: 0 15px;
+    }
+    /* Optional: make it responsive */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-end;
+      }
+      nav a {
+        margin: 8px 0;
+      }
+    }
+
+    main {
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* search bar */
+    .search-bar {
+      padding-left: 20px;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 1000;
+    }
+    .search-bar input[type="text"] {
+      padding: 8px 10px;
+      border: 2px solid #0077cc;
+      border-radius: 5px;
+      width: 220px;
+    }
+    .search-bar button {
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* highlight */
+    .highlight {
+      background: yellow;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Menu button */
+    .menu-container {
+  position: absolute;
+  top: 80px;          /* distance from top */
+  right: 0;         /* distance from right */
+  z-index: 1000;       /* stays above all other elements */
+}
+
+.menu-btn {
+  background-color: #0077cc;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background-color 0.2s;
+}
+
+.menu-btn:hover {
+  background-color: #005fa3;
+}
+
+/* Dropdown content */
+.dropdown {
+  font-family: Arial, sans-serif;
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.dropdown a {
+  color: #333;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.2s;
+}
+
+.dropdown a:hover {
+  background-color: #ddc7c7;
+}
+
+    /* Show dropdown when active */
+    .show {
+      display: block;
+    }
+    #Acne {
+    
+        background-color: rgb(238, 249, 253);
+        
+    }
+
+    h1{
+        margin-top: 50px;
+        margin-left: 70px;
+        font-family: Arial, sans-serif;
+        font-weight: bolder;
+        font-size: 40px;
+    }
+    h2{
+         margin-left: 70px;
+         margin-top: 40px;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        font-size: 33px;
+    }
+    .para{
+        color: rgb(65, 65, 65);
+        line-height: 1.5; 
+        letter-spacing: 0.5px; 
+        word-spacing: 5px; 
+        font-style: inter; 
+        font-size: 25px; 
+        margin-left: 70px; 
+        margin-right: 150px; 
+        font-weight: 100
+    }
+    .acne-list{
+        margin-top: 15px;
+        font-size: 22px;
+        line-height: 1.6;
+        font-weight: 600;
+        line-height: 2.5;
+    }
+
+    .class{
+        color: #000;
+    }
+
+
+    /* Container for social icons */
+    .social-icons {
+      display: flex;
+      justify-content: center;  /* center horizontally */
+      gap: 20px;               /* space between icons */
+      margin-top: 50px;
+    }
+
+    /* Style for each icon */
+    .social-icons a {
+      text-decoration: none;
+      color: #333;             /* default icon color */
+      font-size: 40px;          /* size of icons */
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    /* Hover effect */
+    .social-icons a:hover {
+      transform: scale(1.2);   /* grow on hover */
+    }
+
+    /* Specific colors for each platform */
+    .social-icons a.instagram:hover { color: #C13584; }
+    .social-icons a.facebook:hover { color: #1877F2; }
+    .social-icons a.twitter:hover { color: #1DA1F2; }
+
+    .follow {
+        color:rgb(47, 72, 148);
+        background-color: #979595;
+    }
+
+  </style>
+</head>
+<body>
+ <section id="locations">
+  <nav id="locations1">
+    <p><b> Locations: </b></p>
+    <a href="https://en.wikipedia.org/wiki/India">India</a>
+    <p class="pipe">|</p>
+    <a href="https://en.wikipedia.org/wiki/United_States">USA</a>
+    <p class="pipe">|</p>
+    <a href="https://en.wikipedia.org/wiki/France">France</a>
+    <p class="pipe">|</p>
+    <a href="https://en.wikipedia.org/wiki/Japan">Japan</a>
+    <p class="pipe">|</p>
+    <a href="https://en.wikipedia.org/wiki/Australia">Australia</a>
+    
+  </nav>
+  </section>
+
+  <section id="webcam">
+    <nav id="webcam1" >
+   <a href="#" id="openCam">Access Webcam</a> 
+   <p class = "pipe">|</p>
+
+  <video id="video" autoplay></video>
+
+  <a href = "#">Need help?</a> 
+  <a href = "#">Career</a>
+
+  <div class="search-bar" id="searchBar">
+    <input id="searchInput" type="text" placeholder="Search a word..." />
+    <button id="searchBtn">Search</button>
+  </div>
+
+  </nav>
+   </section>
+
+   <script>
+  // Utility: escape the string for RegExp
+  function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Store references to created highlight spans so we can remove them easily
+  function removeHighlights(container = document.body) {
+    const highlights = container.querySelectorAll('span.highlight');
+    highlights.forEach(span => {
+      const parent = span.parentNode;
+      parent.replaceChild(document.createTextNode(span.textContent), span);
+      parent.normalize();
+    });
+  }
+
+  // Walk text nodes and wrap matches in a span.highlight
+  function highlightTerm(term, container = document.body) {
+    if (!term) return 0;
+    const searchRegex = new RegExp(escapeRegExp(term), 'gi');
+    const walker = document.createTreeWalker(
+      container,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const parentName = node.parentElement && node.parentElement.tagName.toLowerCase();
+          if (['script', 'style', 'textarea', 'input'].includes(parentName)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      },
+      false
+    );
+
+    const nodesToProcess = [];
+    while (walker.nextNode()) {
+      nodesToProcess.push(walker.currentNode);
+    }
+
+    let count = 0;
+    nodesToProcess.forEach(textNode => {
+      const text = textNode.nodeValue;
+      const matches = [...text.matchAll(searchRegex)];
+      if (matches.length === 0) return;
+
+      const parent = textNode.parentNode;
+      const frag = document.createDocumentFragment();
+      let lastIndex = 0;
+
+      matches.forEach(m => {
+        const start = m.index;
+        const end = start + m[0].length;
+
+        if (start > lastIndex) {
+          frag.appendChild(document.createTextNode(text.slice(lastIndex, start)));
+        }
+
+        const span = document.createElement('span');
+        span.className = 'highlight';
+        span.textContent = text.slice(start, end);
+        frag.appendChild(span);
+
+        lastIndex = end;
+        count++;
+      });
+
+      if (lastIndex < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+
+      parent.replaceChild(frag, textNode);
+    });
+
+    return count;
+  }
+
+  function scrollToFirstHighlight() {
+    const first = document.querySelector('span.highlight');
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function doSearch() {
+    const input = document.getElementById('searchInput');
+    const term = input.value.trim();
+
+    // remove old highlights first
+    removeHighlights();
+    if (!term) return;
+
+    // highlight matches and scroll
+    highlightTerm(term);
+    scrollToFirstHighlight();
+
+    // clear search box after search
+    input.value = '';
+  }
+
+  function clickToClear(e) {
+    const searchBar = document.getElementById('searchBar');
+    if (searchBar.contains(e.target)) return;
+    removeHighlights();
+  }
+
+  // wire up events
+  document.getElementById('searchBtn').addEventListener('click', function(e) {
+    e.stopPropagation();
+    doSearch();
+  });
+
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doSearch();
+    }
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', clickToClear);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') removeHighlights();
+  });
+</script>
+   
+  <script>
+    const link = document.getElementById('openCam');
+    const video = document.getElementById('video');
+
+    link.addEventListener('click', async (event) => {
+      event.preventDefault(); // stop page reload
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.style.display = 'block';
+        alert('Webcam access granted ✅');
+      } catch (error) {
+        alert('Webcam access denied or not available ❌');
+      }
+    });
+  </script>
+  
+  
+  <div style="display: flex; gap: 10px; align-items: center; color:rgb(60, 58, 58); margin-left: 10px; font-size:xx-large;">
+ <img src="https://images.seeklogo.com/logo-png/32/1/aurora-health-care-logo-png_seeklogo-324159.png" alt="Aurora Clinic logo" width="140" height="140">
+ <h3>Aurora Clinic</h3>
+ </div>
+ <div style="right: 0;">
+ <div class="menu-container">
+    <button class="menu-btn">☰ Menu</button>
+    <div class="dropdown">
+      <a href="#Overview">Overview</a>
+      <a href="#Symptoms">Symptoms and Causes</a>
+      <a href="#Management">Management and Treatment</a>
+      <a href="#Prevention">Prevention</a>
+      <a href="#Contact">Contact</a>
+    </div>
+  </div>
+  </div>
+  
+
+  <script>
+const menuBtn = document.querySelector('.menu-btn');
+const dropdown = document.querySelector('.dropdown');
+
+menuBtn.addEventListener('click', () => {
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+});
+
+// optional: close when clicking outside
+window.addEventListener('click', (event) => {
+  if (!event.target.matches('.menu-btn')) {
+    dropdown.style.display = 'none';
+  }
+});
+</script>
+
+  
+  <section id = "Acne" class="Acne1">
+   <h2 style=" font-size: 40px; margin-left: 70px; font-style: arial;">Acne</h2>
+   <p  class="para">Acne is a very common skin condition that causes pimples. 
+    You’ll usually get pimples on your face. Clogged pores cause acne. 
+    Teenagers and young adults most often get acne, but it can also occur during adulthood for many people. 
+    Treatment is available to clear acne from your skin and prevent scarring.</p>
+
+  </section>
+
+  <h1 id ="Overview">Overview</h1>
+
+  <h2>What is acne?</h2>
+
+  <p class="para">Acne is a common skin condition where the pores of your skin clog. Pore blockages produce blackheads, 
+    whiteheads and other types of pimples.
+     Pimples are pus-filled, sometimes painful, bumps on your skin.</p>
+
+  <p class="para">The medical term for acne is acne vulgaris.
+  
+    <h2>What are the types of acne?</h2>
+    <p class="para">There are several types of acne, including:</p>
+    <ul class="para">
+        <li><a class="acne-list" href="https://my.clevelandclinic.org/health/diseases/21737-cystic-acne" target="_blank" style="color: #005f8a; cursor: pointer;">Cystic</a> acne: Cystic acne causes deep, pus-filled pimples and nodules. These can cause scars</li>
+        <li><a class="acne-list" href="https://www.aad.org/public/diseases/acne/blackheads-whiteheads" target="_blank" style="color: #005f8a; cursor: pointer;">Fungal acne</a> (pityrosporum folliculitis): Fungal acne occurs when yeast builds up in your hair follicles. These can be itchy and inflamed</li>
+        <li><a class="acne-list" href="https://my.clevelandclinic.org/health/diseases/21792-hormonal-acne" target="_blank" style="color: #005f8a; cursor: pointer;">Hormonal acne</a>: Hormonal acne affects adults who have an overproduction of sebum that clogs their pores.</li>
+        <li><a class="acne-list" href="https://my.clevelandclinic.org/health/diseases/22888-nodular-acne" target="_blank" style="color: #005f8a; cursor: pointer;">Nodular acne</a>: Nodular acne is a severe form of acne that causes pimples on the surface of your skin, and tender, nodular lumps under your skin.</li>
+        
+    </ul>
+    <p class="para">All of these forms of acne can affect your self-esteem, and both cystic and nodular acne can lead to permanent skin damage in the form of scarring. It’s best to seek help from a healthcare provider early so they can determine the best treatment option(s) for you.</p>
+
+    <h2>Who does acne affect?</h2>
+
+    <p class="para">Acne usually affects everyone at some point in their lifetime. It’s most common among teenagers
+         and young adults undergoing hormonal changes, but acne can also occur during adulthood. Adult acne is more
+          common among <a class="acne-list" href="https://my.clevelandclinic.org/health/articles/sex-recorded-at-birth" target="_blank" >Women</a>. You may be more at risk of developing acne if you have a family history of acne (genetics).</p>
+
+    <h2>Where on my body will I have acne?</h2>
+    
+    <p class="para">The most common places where you might have acne are on your:</p>
+    
+    <ul class="para" style="line-height: 2.5; color: rgb(47, 72, 148);">
+        <li >Face</li>
+        <li >Forehead</li>
+        <li >Chest</li>
+        <li >Upper back</li>
+        <li >Shoulders</li>
+    </ul>
+ <h1 id ="Symptoms">Symptoms and Causes</h1>
+
+ <h2>What are the symptoms of acne?</h2>
+
+ <p class="para">The main symptom of acne is pimples on your skin. These can appear as:</p>
+
+ <ul class="para" style="line-height: 2.5; color: rgb(42, 43, 46);">
+    <li>Blackheads: Open clogged pores that look black on the surface of your skin.</li>
+    <li>Whiteheads: Closed clogged pores that look like small white bumps on your skin.</li>
+    <li>Papules: Small red, tender bumps.</li>
+    <li>Pustules: Pimples with pus at their tips.</li>
+    <li>Nodules: Large, solid, painful lumps beneath the surface of your skin.</li>
+    <li>Cystic lesions: Painful, pus-filled lumps beneath the surface of your skin.</li>
+
+ </ul> 
+
+   <h1 id = "Management">Management and Treatment</h1>
+
+   <h2>How is acne treated?</h2>
+
+   <p class="para">There are several ways to treat acne. Each type of treatment varies based on your age, the type of acne you have and the severity. 
+    A healthcare provider might recommend taking oral medications, using topical medications or using medicated therapies to treat your skin. 
+    The goal of acne treatment is to 
+    stop new pimples from forming and to heal the existing blemishes on your skin.</p>
+
+    <h2 id = "Prevention">Prevention</h2>
+
+    <p class = "para">You can’t completely prevent acne, especially during hormone changes, 
+        but you can reduce your risk of developing acne by:</p>
+    <ul class="para" style="line-height: 2.5; color: rgb(42, 43, 46);">
+        <li>Washing your face daily with warm water and a facial cleanser.</li>
+        <li>Using an oil-free moisturizer.</li>
+        <li>Wearing “noncomedogenic” makeup products and removing makeup at the end of each day.</li>
+        <li>Keeping your hands away from your face.</li>
+
+    </ul>
+<div class="follow" id="Contact">
+    <h2 style="text-align: center;">Follow Us</h2>
+
+  <div class="social-icons">
+    <a href="https://www.instagram.com/vasishta__gowda" target="_blank" class="instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.facebook.com/vasishta.gowda" target="_blank" class="facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+    <a href="https://twitter.com/vasishta_gowda" target="_blank" class="twitter">
+      <i class="fab fa-twitter"></i>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
